@@ -6,13 +6,15 @@
         <title>DeepUp — Maintenance</title>
         <style>
             :root {
-                --bg: #090d16;
-                --surface: #111827;
-                --text: #f8fafc;
-                --muted: #94a3b8;
-                --accent: #38bdf8;
-                --accent-soft: rgba(56, 189, 248, 0.12);
-                --border: #1e293b;
+                --bg: #151515;
+                --surface: #202020;
+                --surface-raised: #2a2a2a;
+                --text: #ffffff;
+                --muted: #b0d5c6;
+                --accent: #00a887;
+                --accent-soft: #e1efea;
+                --accent-contrast: #000000;
+                --border: #404040;
             }
 
             * {
@@ -77,9 +79,9 @@
                 display: inline-block;
                 font-size: 0.8rem;
                 font-weight: 600;
-                color: var(--accent);
+                color: var(--accent-contrast);
                 background: var(--accent-soft);
-                border: 1px solid rgba(56, 189, 248, 0.3);
+                border: 1px solid var(--surface-raised);
                 padding: 0.25rem 0.7rem;
                 border-radius: 999px;
                 margin-bottom: 1.25rem;
@@ -96,43 +98,6 @@
                 color: var(--muted);
                 font-size: 1.05rem;
                 max-width: 56ch;
-            }
-
-            .actions {
-                margin-top: 2rem;
-                display: flex;
-                gap: 0.75rem;
-                flex-wrap: wrap;
-                align-items: center;
-            }
-
-            button {
-                font: inherit;
-                font-weight: 600;
-                font-size: 0.95rem;
-                padding: 0.65rem 1.15rem;
-                border-radius: 0.55rem;
-                border: 1px solid var(--border);
-                background: var(--bg);
-                color: var(--text);
-                cursor: pointer;
-            }
-
-            button.primary {
-                background: var(--accent);
-                color: #082f49;
-                border-color: var(--accent);
-            }
-
-            button:hover {
-                opacity: 0.9;
-            }
-
-            #status {
-                margin-top: 1rem;
-                font-size: 0.9rem;
-                color: var(--accent);
-                min-height: 1.4em;
             }
 
             footer {
@@ -161,16 +126,6 @@
                     be back up as soon as possible. Thanks for your patience
                     while we get everything ready.
                 </p>
-
-                <div class="actions">
-                    <button class="primary" type="button" id="reload-btn">
-                        Check Again
-                    </button>
-                    <button type="button" id="copy-btn">
-                        Copy Status Message
-                    </button>
-                </div>
-                <div id="status" role="status" aria-live="polite"></div>
             </section>
         </main>
 
@@ -181,29 +136,6 @@
         <script>
             document.getElementById("year").textContent =
                 new Date().getFullYear();
-
-            const statusEl = document.getElementById("status");
-            const message =
-                "DeepUp is down for maintenance and will be back up as soon as possible.";
-
-            document
-                .getElementById("reload-btn")
-                .addEventListener("click", () => {
-                    statusEl.textContent = "Checking DeepUp status...";
-                    window.location.reload();
-                });
-
-            document
-                .getElementById("copy-btn")
-                .addEventListener("click", async () => {
-                    try {
-                        await navigator.clipboard.writeText(message);
-                        statusEl.textContent =
-                            "Status message copied to clipboard.";
-                    } catch {
-                        statusEl.textContent = message;
-                    }
-                });
         </script>
     </body>
 </html>
